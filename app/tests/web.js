@@ -14,6 +14,7 @@ ok('Titelbild',await p.evaluate(()=>document.querySelector('#title img').natural
 await p.screenshot({path:bild+'titel.png'});
 const shown=i=>p.evaluate(i=>!document.getElementById(i).hidden,i),back=()=>p.evaluate(()=>zurueck());
 ok('Zurück auf Titel verlässt App',await back()===false);
+await p.click('#t-credits');ok('Zurück schließt Credits',await shown('credits')&&await back()&&!await shown('credits')&&await shown('title')&&await back()===false);
 await p.click('#t-play');await p.waitForTimeout(400);ok('Spiel läuft',!await shown('title')&&!await shown('menu'));
 await p.evaluate(()=>0);const box=await p.locator('#right').boundingBox();
 await p.screenshot({path:bild+'spiel.png'});

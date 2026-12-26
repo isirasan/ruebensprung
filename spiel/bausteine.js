@@ -1,4 +1,4 @@
-// Bausteine für die Level 12 bis 200. Jeder Baustein ist ein Geländestück, das links und rechts auf Bodenhöhe endet.
+// Bausteine für die Level ab 12. Jeder Baustein ist ein Geländestück, das links und rechts auf Bodenhöhe endet.
 // y zählt Felder über dem Boden: 0 ist das Feld, in dem die Rübe steht, -1 die oberste Bodenreihe.
 // In levelplan.js steht je Level eine Folge wie „luecke:3 turm:6@1 wache:S,8!K“: @1 hebt das Gelände um 1, !K ersetzt den höchsten Tropfen durch ein Power-up, < spiegelt.
 const G=-9; // tiefer als jeder Boden
@@ -93,11 +93,40 @@ const B={
   gangturm:(h=7)=>{const o=stueck(12).set(3,0,'O').blk(5,0,5,h).set(6,h,'O').set(8,h+1,'o').set(1,2,'o');return o},
   torgang:(s='a',ch='')=>{const o=stueck(17).set(2,0,'O').blk(4,3,7,6).s(5,4,'.....').s(5,5,'.....').s(5,6,'.....').set(6,4,'O').set(8,4,s).set(8,6,'o').blk(13,3,2,40).blk(13,0,1,3,s.toUpperCase());if(ch)o.set(8,0,ch);return o},
   torsprenger:(s='a',ch='')=>{const o=stueck(12).set(2,-1,'i').s(4,3,'==').set(5,4,s).set(2,3,'o').blk(8,3,2,40).blk(8,0,1,3,s.toUpperCase());if(ch)o.set(5,0,ch);return o},
-  torklette:(s='a',h=5)=>{const o=stueck(15).blk(4,0,3,h).v(4,0,'h'.repeat(h)).set(5,h,s).set(3,h-1,'o').set(9,2,'o').blk(11,3,2,40).blk(11,0,1,3,s.toUpperCase());return o},
+  torklette:(s='a',h=5,ranke=0)=>{const o=stueck(15).blk(4,0,3,h).v(4,0,'h'.repeat(h)).set(5,h,s).set(3,h-1,'o').set(9,2,'o').blk(11,3,2,40).blk(11,0,1,3,s.toUpperCase()); // ranke=1 (immer angeben): Rückweg nach oben, sonst kann man den Schalter überspringen und sitzt vor dem Tor fest
+    if(ranke)o.v(7,1,'r'.repeat(h));return o},
   torwechsel:(s='a',ch='')=>{const o=stueck(14).s(2,1,'uu').s(5,3,'nn').s(2,5,'===').set(2,6,s).set(3,7,'o').set(5,5,'o').blk(10,3,2,40).blk(10,0,1,3,s.toUpperCase());if(ch)o.set(7,0,ch);return o},
   // ---- Krähe und Nashornkäfer
   kraehe:(w=12,k=1,ch='')=>{const o=stueck(w);for(let i=0;i<k;i++)o.set(5+i*7,4,'V');if(ch)o.set(w-3,0,ch);o.set(2,2,'o').set(w-3,2,'o');return o},
   kraehengrube:(n=3,k=2,b=3)=>{const o=stueck(4+n*(k+1)+b*k);let x=2;for(let i=0;i<=k;i++){o.pit(x,n);x+=n;if(i<k){if(i%2===0)o.set(x+1,4,'V');o.set(x+(b>>1),2,'o');x+=b}}return o},
+  // ---- Power-up ist Pflicht: liegt am Rand der Grube, ein Einsatz reicht hinüber. Immer über einer Grube oder über Dornen: Ein Fehlversuch kostet ein Leben, danach wächst das Power-up nach und niemand sitzt fest.
+  pustegrube:(n=8,ch='')=>{const o=stueck(n+8).pit(6,n);o.set(3,0,'U').s(5+(n>>1),4,'o.o');if(ch)o.set(6+(n>>1),1,ch);return o},
+  raketengrube:(n=8,ch='')=>{const o=stueck(n+8).pit(6,n);o.set(3,0,'L').s(5+(n>>1),2,'ooo');if(ch)o.set(6+(n>>1),3,ch);return o},
+  saatgrube:(n=8,ch='')=>{const o=stueck(n+8).pit(6,n);o.set(3,0,'s').set(6+(n>>1),2,'o');if(ch)o.set(6+(n>>1),4,ch);return o},
+  bohnengrube:(n=7,ch='')=>{const o=stueck(n+8).pit(6,n);o.set(3,0,'D').s(5+(n>>1),3,'o.o');if(ch)o.set(6+(n>>1),1,ch);return o},
+  chilidornen:(n=9,ch='')=>{const o=stueck(n+8).s(6,0,'^'.repeat(n));o.set(3,0,'Q').s(5+(n>>1),1,'o.o');if(ch)o.set(6+(n>>1),2,ch);return o},
+  // ---- Zwei Techniken auf einem Bildschirm
+  rinnenbluete:(n=4,b=3)=>{const o=stueck(2*n+b+11).top(2,5,'>').pit(7,2*n+b-1);o.s(7+n,-1,'u'.repeat(b)).set(7+n+(b>>1),1,'o').set(7+(n>>1),3,'o');return o},
+  sprengerbluete:(n=3,ch='')=>{const o=stueck(2*n+9).pit(2,2*n+5);for(let j=-2;j>=G;j--)o.set(2+n,j,'#');o.set(2+n,-1,'i').s(3+2*n,2,'un').set(3+2*n,4,'o').set(2+n,3,'o');if(ch)o.set(4+n,4,ch);return o},
+  kletterflug:(n=3,h=4,ch='')=>{const o=stueck(3*n+6).pit(2,3*n+2);o.v(2+n,0,'h'.repeat(h)).set(2+n,h+1,'o');for(let j=-2;j>=G;j--)o.set(3+2*n,j,'#');o.set(3+2*n,-1,'i').set(3+2*n,3,'o');if(ch)o.set(3+n,h+1,ch);return o},
+  pilzblatt:(n=3,ch='')=>{const o=stueck(2*n+13).pit(2,2*n+3);for(let j=-2;j>=G;j--)o.set(2+n,j,'#');o.set(2+n,-1,'T').set(2+n,3,'o').set(3+2*n,3,'v').set(3+2*n,7,'o').blk(6+2*n,0,3,5);if(ch)o.set(7+2*n,5,ch);return o},
+  kruemelkraehe:(n=12,was='....^....^..')=>{const o=stueck(n+4).pit(2,n).top(2,n,'k');[...was].forEach((c,i)=>c!=='.'&&i<n&&o.set(2+i,0,c));o.set(5,4,'V').set(3,2,'o').set(n,2,'o');return o},
+  bluetenrinne:(k=2,n=3,was='..^..')=>{const o=stueck(4+k*(5+n)+n).pit(2,k*(5+n)+n);let x=2;for(let i=0;i<k;i++){x+=n;o.s(x,-1,(i%2?'>':'<').repeat(5)).s(x,0,was).set(x+2,2,'o');x+=5}for(let i=0;i<=k;i++)o.set(2+i*(5+n)+(n>>1),-1,'un'[i%2]);return o},
+  dornenkamin:(h=7)=>{const o=stueck(11);o.v(2,2,'h'.repeat(h-1)).blk(6,0,3,h).v(6,0,'h'.repeat(h)).s(3,0,'^').set(5,0,'^').set(4,3,'o').set(4,h-1,'o').set(7,h+1,'o');return o},
+  torfaehre:(s='a',ch='N')=>{const o=stueck(20).pit(2,11);o.set(7,-1,'w').s(6,3,'==').set(7,4,s).set(4,2,'o').set(10,2,'o').blk(15,3,2,40).blk(15,0,1,3,s.toUpperCase());if(ch)o.set(10,1,ch);return o},
+  // ---- Weitere Kombinationen für die Level ab 212
+  eisbluete:(k=2,n=3,b=2,was='')=>{const o=stueck(4+k*(n+5+b)+2).pit(2,k*(n+5+b)+2);let x=2;for(let i=0;i<k;i++){x+=n;o.top(x,3,'~');for(let j=-2;j>=G;j--)o.s(x,j,'###');o.set(x+1,2,'o');if(was)o.set(x+2,0,was);x+=5;o.s(x,-1,'un'[i%2].repeat(b)).set(x,1,'o');x+=b}return o},
+  matschbluete:(k=2,n=2,b=2)=>{const o=stueck(4+k*(n+5+b)+2).pit(2,k*(n+5+b)+2);let x=2;for(let i=0;i<k;i++){x+=n;o.top(x,3,'m');for(let j=-2;j>=G;j--)o.s(x,j,'###');o.set(x+1,1,'o');x+=5;o.s(x,-1,'nu'[i%2].repeat(b)).set(x,1,'o');x+=b}return o},
+  spinnenbruecke:(n=10,k=2,was='')=>{const o=stueck(n+4).pit(2,n).top(2,n,'k').blk(1,5,n+2,1);for(let i=0;i<k;i++)o.set(4+i*4,4,'Z').set(6+i*4,2,'o');if(was)[...was].forEach((c,i)=>c!=='.'&&o.set(2+i,0,c));return o},
+  rinnenwand:(n=4,h=5,ch='')=>{const o=stueck(n+12).top(2,5,'>').pit(7,n).blk(7+n,0,3,h).v(7+n,0,'h'.repeat(h)).set(7+(n>>1),3,'o').set(6+n,h-1,'o').set(8+n,h+1,'o');if(ch)o.set(8+n,h,ch);return o},
+  kruemelkletten:(k=1,n=2,h=4)=>{const o=stueck(4+k*(2*n+3)+n+2).pit(2,k*(2*n+3)+n+2);let x=2;for(let i=0;i<k;i++){x+=n;o.s(x,-1,'kk').set(x,1,'o');x+=2+n;o.v(x,0,'h'.repeat(h)).set(x,h+1,'o');x++}x+=n;o.s(x,-1,'kk');return o},
+  rankenblatt:(n=3,ch='')=>{const o=stueck(2*n+9).pit(2,2*n+2).v(2+n,0,'rrrr').set(2+n,5,'o').set(3+2*n,3,'v').set(3+2*n,7,'o').blk(4+2*n+1,0,3,5).set(6+2*n,6,'o');if(ch)o.set(6+2*n,5,ch);return o},
+  pilzfalter:(k=2,n=4,ch='N')=>{const o=stueck(4+k+(k+1)*n);let x=2;o.pit(2,o.w-4);for(let i=0;i<k;i++){x+=n;for(let j=-2;j>=G;j--)o.set(x,j,'#');o.set(x,-1,'T').set(x,3,'o').set(x+(n>>1),1,ch);x++}return o},
+  gangbluete:(h=5,ch='')=>{const o=stueck(18).set(3,0,'O').set(1,2,'o').blk(5,0,4,h).set(6,h,'O').set(8,h+1,'o').pit(9,7).s(10,h-3,'uu').set(10,h,'o').s(13,-1,'nn').set(13,2,'o');if(ch)o.set(13,3,ch);return o},
+  kaeferbruecke:(n=4,b=7,ch='J')=>{const o=stueck(4+2*n+b).pit(2,n).pit(2+n+b,n).top(2,n,'k').top(2+n+b,n,'k').set(2+n+(b>>1),0,ch).set(3,2,'o').set(2+n+(b>>1),3,'o').set(3+n+b,2,'o');return o},
+  grubenkamin:(h=7,d=3)=>{const o=stueck(d+8).pit(2,d+1);o.v(2,2,'h'.repeat(h-1)).blk(3+d,0,3,h).v(3+d,0,'h'.repeat(h)).set(3+(d>>1),3,'o').set(3+(d>>1),h-1,'o').set(4+d,h+1,'o');return o},
+  // Dornen auf unebenem Boden, je Abschnitt Höhe und Zahl der Dornen: 03-12-03
+  dornenweg:(spec='02-12-02')=>{const l=spec.split('-').map(q=>[+q[0],+q[1]]),o=stueck(4+l.reduce((a,[,n])=>a+n+4,0));let x=2;for(const [h,n] of l){if(h)o.blk(x,0,n+4,h);o.s(x+2,h,'^'.repeat(n)).set(x+2+(n>>1),h+2,'o');x+=n+4}return o},
   // ---- Riesenschnecke
   arena:(n=20,br='4/2/3-12/2/3')=>{const o=stueck(n+10).pit(1,2);for(const q of br.split('-').filter(Boolean)){const [x,y,l]=q.split('/').map(Number);o.s(3+x,y,'='.repeat(l)).set(4+x,y+2,'o')}
     o.set(n-6,0,'R').blk(n+3,3,2,40).blk(n+3,0,1,3,'C');return o},

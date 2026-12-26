@@ -4,8 +4,9 @@ const app=window.Geraet;
 // Zurück-Taste: schließt zuerst Tafeln, dann geht es zur Levelauswahl und zum Titelbild. Liefert false, wenn die App in den Hintergrund soll.
 window.zurueck=()=>{
   const $=i=>document.getElementById(i);
-  if(!$('title')||!$('title').hidden)return false;
-  if(!$('menu').hidden&&!document.querySelector('.veil:not([hidden])')){$('home').click();return true}
+  const tafel=document.querySelector('.veil:not([hidden])');
+  if(!$('title')||!$('title').hidden&&!tafel)return false;
+  if(!$('menu').hidden&&!tafel){$('home').click();return true}
   document.activeElement?.blur();
   dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape'}));return true};
 if(app){

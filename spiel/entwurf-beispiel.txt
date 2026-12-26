@@ -1,0 +1,14 @@
+# Beispiel für das Format, seit 2026-12-26 als Level 201 bis 211 im Spiel
+# Werkstatt der Winde | mittel
+Pusteprobe | fm | start luecke:4 pustegrube:8 wache:I,8 dornen:2,2,3 wechselweg:4,2 klettenwand:4 ziel
+Der Flugschein | st | start raketengrube:8 kraehe:12 sprenger:4 bretter:3/1/2-3/2/2 matsch:7,^ ziel
+Blatt auf Bestellung | ft | start saatgrube:7 klettenwand:5 kruemel:7 luecke:4 wechsel:4,2,2 ziel
+Krähen über Krümeln | ht | start kruemelkraehe luecke:3!H kamin:6 rinne:9 wache:S,9 ziel
+Kletterflug | sa | start kletterflug:3 matsch:8 kruemelinseln:3,2,1 wache:I,9!K kletterflug:4 dornen:2 ziel
+Blühende Dusche | fe | start sprengerbluete dornen:2,2,4 gang:5!K falter:4,2,2 ziel
+# Meisterwerkstatt | schwer
+Vier Winde | sn | start sprengerbluete:3,V posten:J,4,8!K pustegrube:10 dornen:2,3,3 kletterflug:4 ziel
+Rinnenballett | ft | start bluetenrinne:3,3 kamin:8 kraehengrube:4,2,3 saeulen:131,2,1!K dornen:3 ziel
+Der Dornenschlot | wt | start dornenkamin:8 eisinseln:4,3,2 raketengrube:9 wechsel:5,2,2 dornen:3,2,5 ziel
+Saat und Sturm | ha | start saatgrube:8,N kruemelkraehe klettenhang:4,2,4!H rinneninseln:4,3,2 dornen:3,2,4 ziel
+Doppelter Boden | sa | start kruemelkraehe:12,...^....^... wechselweg:4,2 inseln:4,3,1!E posten:I,4,6 kletterflug:4,4,N dornen:2,3,3 ziel

@@ -8,10 +8,10 @@ require('fs').writeFileSync('roh.json',JSON.stringify(out));console.error(out.le
 if(process.argv[2]==='fertig'){
   const wert={};for(const z of require('fs').readFileSync('lauf.txt','utf8').split('\n')){const m=z.match(/^\s*(\d+) .* ok .*hart ([\d.]+) .*Gegner (\d+)/);if(m)wert[m[1]]=[+m[2],+m[3]]}
   const fehlt=out.filter(l=>!wert[l.nr]);if(fehlt.length)throw Error('nicht bestanden: '+fehlt.map(l=>l.name));
-  const plan=require('./levelplan.js'),punkte=l=>{const j=l.rows.join('');return j.includes('R')?99:Math.min(wert[l.nr][0],/[wv]/.test(j)?1.2:99)+wert[l.nr][1]*.06+l.rows[0].length*.008};
+  const plan=require('./levelplan.js'),punkte=l=>require('./punkte.js')(l.rows,...wert[l.nr]);
   // Schon veröffentlichte Kapitel behalten ihre Reihenfolge. NEU=1 ordnet alles neu.
   const alt=process.env.NEU?[]:JSON.parse(require('fs').readFileSync('level-neu.json')).level.map(l=>l.name),fertigK=new Set(process.env.NEU?[]:JSON.parse(require('fs').readFileSync('level-neu.json')).kapitel.map(k=>k.name));
   let from=11;const kapitel=[{name:'Das Gartenjahr',grade:'leicht bis mittel',from:0}],level=[];
   plan.forEach((q,k)=>{const z=out.filter(l=>l.kapitel===k);if(fertigK.has(q.titel))z.sort((a,b)=>alt.indexOf(a.name)-alt.indexOf(b.name));else if(!q.fest)z.sort((a,b)=>punkte(a)-punkte(b));kapitel.push({name:q.titel,grade:q.stufe,from});from+=z.length;level.push(...z.map(({nr,name,scene,rows})=>({nr,name,scene,rows})))});
-  const alle=level.map(l=>l.name);if(new Set(alle).size!==189)throw Error('Name doppelt');
+  const alle=level.map(l=>l.name);if(new Set(alle).size!==out.length)throw Error('Name doppelt');
   require('fs').writeFileSync('level-neu.json',JSON.stringify({kapitel,level}));console.log(kapitel.map(k=>k.from+1+' '+k.name).join(', '))}
