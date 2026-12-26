@@ -1,4 +1,4 @@
-// Level 12 bis 200: Name | Szene | Folge der Bausteine (bausteine.js). Die Reihenfolge innerhalb eines Kapitels legt levelbau.js nach gemessener Schwierigkeit fest, für Kapitel in level-neu.json bleibt sie, wie sie ist.
+// Level ab 12: Name | Szene | Folge der Bausteine (bausteine.js). Die Reihenfolge innerhalb eines Kapitels legt levelbau.js nach gemessener Schwierigkeit fest, für Kapitel in level-neu.json bleibt sie, wie sie ist.
 const kurz={fm:'fruehlingsmorgen',ft:'fruehlingstag',st:'sommertag',sa:'sommerabend',sn:'sommernacht',fr:'frostmorgen',ht:'herbsttag',ha:'herbstabend',wt:'wintertag',wn:'winternacht',fe:'fruehlingserwachen'};
 // [Kapitel, Schwierigkeit, Level]; fest: Reihenfolge wie hier
 const kapitel=[
@@ -129,9 +129,9 @@ Kellertreppe|ht|start torkeller:a,S gang:5 klettenwand:6,S!K torgang:b luecke:4 
 Wurzelwerk|fm|start gangturm:8 rankenkette:020,3!L gang:6 ranke:5,S spinnen:3 ziel
 Zwei Etagen tiefer|wn|start torgang:a,S gangturm:7!s eis:12,^^ torgang:b,S inseln:3,3,2 ziel
 Tunnelblick|sa|start tunnel:12,J,,3 gang:4 tunnel:10,I,,3!H gangturm:6 tunnel:9,Z,,4 ziel
-Das Labyrinth der Gärtner|st|start gang:6 torsprenger:a,S gangturm:8!E torklette:b,5 gang:4 dornen:2 ziel
+Das Labyrinth der Gärtner|st|start gang:6 torsprenger:a,S gangturm:8!E torklette:b,5,1 gang:4 dornen:2 ziel
 Kartoffelexpress|ha|start rinne:12,^^ gang:8!K rinne:10,,S gangturm:7 weitsprung:5 maulwuerfe:3,4 ziel
-Schatzkammer|fe|start torklette:a,6 gang:5!G torgang:b,I kruemel:8 luecke:4 ziel
+Schatzkammer|fe|start torklette:a,6,1 gang:5!G torgang:b,I kruemel:8 luecke:4 ziel
 Königin der Tunnel|fr|start gang:6,S tunnel:9,M,,3 luecke:3!K torgang:a lauf:5!H arena:20,4/2/3-12/2/3 lauf:6 ziel`],
 ['Im Takt der Blüten','mittel',`
 Erster Walzer|fm|start wechsel:4,2,2 wache:S,8 wechselturm:5!K luecke:3 dornen:2 ziel
@@ -149,9 +149,9 @@ Senkrechtstarter|ft|start klettenwand:7 luecke:3 kamin:7!K klettenhang:3,1,4 dor
 Schornsteinfeger|wt|start kamin:8 eisinseln:3,2,3!H kamin:6 klettenwand:7,S luecke:4 ziel
 Haftpflicht|ht|start klettenhang:3,2,4 wache:J,12!L klettenhang:4,2,4 dornen:2,2,3 ziel
 Der Kletterwald|st|start ranke:6 klettenhang:3,2,4!s rankenkette:020,3 kamin:7 wespen:10 ziel
-Über die Mauer|sa|start klettenwand:8,S kraehe:12 torklette:a,6!E saeulen:121,2,1 klettenwand:6 ziel
+Über die Mauer|sa|start klettenwand:8,S kraehe:12 torklette:a,6,1!E saeulen:121,2,1 klettenwand:6 ziel
 Hoch und wieder runter|fm|start kamin:7 sprengerturm!K klettenwand:8 kruemelinseln:3,3,2 ziel
-Das Klettennest|ha|start spinnen:3 klettenhang:4,2,4!H torklette:a,7 posten:J,3,9 ziel
+Das Klettennest|ha|start spinnen:3 klettenhang:4,2,4!H torklette:a,7,1 posten:J,3,9 ziel
 Spechtbaum|fr|start klettenwand:6 kruemelturm:7 klettenhang:3,2,5!G turm:8 luecke:4 ziel
 Efeu und Eulen|sn|start klettenhang:3,2,4 falter:4,2,2!E kamin:9 falter:3,2,2 klettenwand:5,I ziel
 Wand an Wand|fe|start kamin:7,2 klettenhang:4,2,4,^!K kamin:8 weitsprung:5 klettenwand:7,j ziel`],
@@ -173,20 +173,20 @@ Hochwasser|ft|start rinne:18,^^...^^..^^!E weitsprung:5 rinneninseln:4,4,2 gegen
 Sturmflut|wn|start weitsprung:5 rinneninseln:4,3,2,<!s sprengerkette:3,4,.,N dornen:2,3,3 ziel
 Unter Strom|st|start gegenstrom:16,^^....^^,I rinneninseln:4,3,2,<!K posten:J,4,7 weitsprung:5 ziel
 Regentanz|fe|start wechselweg:3,4 sprengerkette:3,4!L wechselturm:7 inseln:4,3,1 ziel
-Schleuse im Sturm|fm|start torsprenger:a,I weitsprung:5!H torklette:b,6 rinneninseln:4,3,2 kraehe:18,2 ziel
+Schleuse im Sturm|fm|start torsprenger:a,I weitsprung:5!H torklette:b,6,1 rinneninseln:4,3,2 kraehe:18,2 ziel
 Hagelschlag|wt|start eis:14,^^...^^ sprengerkette:3,4,^!Y eisinseln:4,3,2 rinne:14,^^...^^ ziel
 Wasserfall aufwärts|sa|start sprengerturm kamin:8 sprengerkette:3,4!K klettenhang:4,2,4 saeulen:232,3,1 ziel
 Nach dem Regen|ht|start matsch:12,^...^,I sprengerkette:3,4!E rinneninseln:4,3,2 bretter:4/1/2-4/2/1-4/1/1 ziel`],
 ['Das große Umgraben','schwer',`
 Drunter und drüber|ha|start gangturm:8 klettenhang:4,3,4!H gang:6,I inseln:4,3,1 torgang:a,I ziel
 Akkordarbeit|st|start torwechsel:a,I dornen:2,3,3!K posten:J,4,7 sprengerkette:3,4 ziel
-Umleitung|ht|start torgang:a,I rinne:14,^^...^^ torklette:b,7!L kraehengrube:4,3,2 ziel
+Umleitung|ht|start torgang:a,I rinne:14,^^...^^ torklette:b,7,1!L kraehengrube:4,3,2 ziel
 Baustelle im Beet|fm|start kruemelinseln:5,3,1 kamin:9!s kruemel:12,..^..^ gang:6,I luecke:4,N ziel
 Der Maulwurf mauert|sn|start maulwuerfe:4,3 torgang:a,I!H klettenhang:4,2,5 torsprenger:b,I falter:4,3,1 ziel
 Tiefbau und Hochbau|fr|start gangturm:9 eisinseln:4,3,2!E kamin:9,2 saeulen:1313,2,1 posten:J,4,8 ziel
 Spatenstich|ft|start dornen:3,2,4 gangturm:8 rinneninseln:4,3,2!K klettenwand:8,I dornstufen:3 ziel
 Verkehrte Welt|wt|start gegenstrom:14,^^...^^ sprengerturm wechsel:5,2,2!L eis:14,^^...^^,S ziel
-Schacht dreizehn|wn|start kamin:9 torklette:a,7!H spinnen:4,^ klettenhang:4,3,4 weitsprung:5 ziel
+Schacht dreizehn|wn|start kamin:9 torklette:a,7,1!H spinnen:4,^ klettenhang:4,3,4 weitsprung:5 ziel
 Die Baggerschnecke|sa|start gang:6,I klettenhang:4,2,4!K dornen:2,3,3 torgang:a lauf:5!H arena:16,2/2/2-9/2/3 weitsprung:5 ziel`],
 ['Dorniges Erbe','sehr schwer',`
 Rosenstrom|fe|start rinne:18,^^...^^...^^!H rinneninseln:4,4,2 dornen:3,3,3 weitsprung:6 klettenhang:4,2,4,^ ziel
@@ -196,18 +196,130 @@ Stachelige Dusche|st|start sprengerkette:4,4,^!s dornstufen:4 sprengerkette:3,4,
 Hörner und Dornen|ht|start posten:J,4,7 dornen:3,3,3!K posten:J,4,6 saeulen:2323,3,1 kraehe:18,2 ziel
 Schwarzer Garten|sn|start kraehengrube:4,4,2 dornen:3,3,3!L falter:4,4,1 kamin:9 saeulen:12121,3,1,^,N ziel
 Eisige Rinnen|wn|start eis:20,^^^....^^....^^^ rinneninseln:4,4,2,<!H eisinseln:4,4,2 gegenstrom:14,^^...^^,I ziel
-Bittere Ernte|ha|start kruemelinseln:6,3,1 torklette:a,7!K kruemel:12,..^...^ dornen:3,2,5 klettenhang:4,3,4 ziel
+Bittere Ernte|ha|start kruemelinseln:6,3,1 torklette:a,7,1!K kruemel:12,..^...^ dornen:3,2,5 klettenhang:4,3,4 ziel
 Kein Zurück|wt|start inseln:4,4,1!Y torgang:a,I dornen:3,3,3 sprengerkette:4,4 eisdach:5,I ziel
 Hinter der Hecke|ft|start klettenhang:4,4,4,^!H rinneninseln:4,4,2 dornstufen:5 posten:J,4,6 bretter:4/0/1-4/1/1-4/0/1,^ ziel`],
 ['Garten der Legenden','super schwer',`
 Gießkannenkönig|st|start sprengerkette:4,4,^!H rinne:20,^^^....^^^...^^ weitsprung:6 rinneninseln:4,5,2 dornen:3,3,5 ziel
-Meisterkletterer|ht|start klettenhang:4,4,4,^ kamin:10!K saeulen:13131,3,1 klettenhang:4,3,5 dornen:3,2,5 torklette:a,8 ziel
+Meisterkletterer|ht|start klettenhang:4,4,4,^ kamin:10!K saeulen:13131,3,1 klettenhang:4,3,5 dornen:3,2,5 torklette:a,8,1 ziel
 Der Uhrmacher|sn|start wechsel:5,1,3!L dornen:3,2,5 saeulen:12121,3,1 torwechsel:a,I inseln:4,3,1 ziel
 Hornissensommer|sa|start wespen:14,2 posten:J,4,6!H kraehengrube:4,4,2 dornen:3,3,3 falter:4,4,1 posten:J,4,7 ziel
 Tausend Meter tief|ha|start torgang:a,I klettenhang:4,3,4,^!K gangturm:9 kruemelinseln:6,3,1 dornen:3,4,3 torsprenger:b,I ziel
 Polarnacht|wn|start eis:21,^^^....^^^....^^^ eisinseln:4,5,2!Y sprengerkette:4,4,^ gegenstrom:16,^^....^^,I saeulen:12121,3,1 ziel
 Kopf im Wind|ft|start kraehengrube:4,4,2 bretter:4/0/1-4/2/1-4/3/1-4/2/1,^,N!s weitsprung:6 klettenhang:4,3,4 dornen:3,3,3 ziel
 Rakete zum Mond|fr|start dornstufen:5 rinneninseln:4,4,2!L kamin:10 posten:J,4,6 saeulen:23232,3,1 sprengerkette:3,4,^ ziel
-Alle Register|fm|start inseln:4,4,1!H torklette:a,7 rinne:18,^^^....^^^ torgang:b,I kraehengrube:4,3,2 dornen:3,3,3 klettenhang:4,2,4 ziel
-Das letzte Kraut|fe|start rinneninseln:4,4,2 dornen:3,3,3!K posten:J,4,6 klettenhang:4,3,4!H sprengerkette:3,4 lauf:5!H arena:15,2/2/2-8/2/2 kraehengrube:4,2,2 dornen:3,2,3 ziel`]];
-module.exports=kapitel.map(([titel,stufe,t])=>{const z=t.trim().split('\n'),fest=z[0]==='fest';if(fest)z.shift();return{titel,stufe,fest,level:z.map(q=>{const [name,s,plan]=q.split('|');if(!kurz[s])throw Error(q);return{name,scene:kurz[s],plan}})}});
+Alle Register|fm|start inseln:4,4,1!H torklette:a,7,1 rinne:18,^^^....^^^ torgang:b,I kraehengrube:4,3,2 dornen:3,3,3 klettenhang:4,2,4 ziel
+Das letzte Kraut|fe|start rinneninseln:4,4,2 dornen:3,3,3!K posten:J,4,6 klettenhang:4,3,4!H sprengerkette:3,4 lauf:5!H arena:15,2/2/2-8/2/2 kraehengrube:4,2,2 dornen:3,2,3 ziel`],
+['Werkstatt der Winde','mittel',`
+Krähen über Krümeln|ht|start kruemelkraehe luecke:3!H kamin:6 rinne:9 wache:S,9 ziel
+Der Flugschein|st|start raketengrube:8 kraehe:12 sprenger:4 bretter:3/1/2-3/2/2 matsch:7,^ ziel
+Blühende Dusche|fe|start sprengerbluete dornen:2,2,4 gang:5!K falter:4,2,2 ziel
+Pusteprobe|fm|start luecke:4 pustegrube:8 wache:I,8 dornen:2,2,3 wechselweg:4,2 klettenwand:4 ziel
+Kletterflug|sa|start kletterflug:3 matsch:8 kruemelinseln:3,2,1 wache:I,9!K kletterflug:4 dornen:2 ziel
+Blatt auf Bestellung|ft|start saatgrube:7 klettenwand:5 kruemel:7 luecke:4 wechsel:4,2,2 ziel`],
+['Meisterwerkstatt','schwer',`
+Rinnenballett|ft|start bluetenrinne:3,3 kamin:8 kraehengrube:4,2,3 saeulen:131,2,1!K dornen:3 ziel
+Saat und Sturm|ha|start saatgrube:8,N kruemelkraehe klettenhang:4,2,4!H rinneninseln:4,3,2 dornen:3,2,4 ziel
+Vier Winde|sn|start sprengerbluete:3,V posten:J,4,8!K pustegrube:10 dornen:2,3,3 kletterflug:4 ziel
+Doppelter Boden|sa|start kruemelkraehe:12,...^....^... wechselweg:4,2 inseln:4,3,1!E posten:I,4,6 kletterflug:4,4,N dornen:2,3,3 ziel
+Der Dornenschlot|wt|start dornenkamin:8 eisinseln:4,3,2 raketengrube:9 wechsel:5,2,2 dornen:3,2,5 ziel`],
+['Nach dem Winterschlaf','mittel',`
+Moosige Wände|fm|start rinnenwand:4,5 matsch:8,,j kruemelkletten:1,2,4!E rinnenwand:4,6 dornen:2 ziel
+Bohnensprung|ft|start luecke:3 bohnengrube:6 wache:S,9 matschbluete:2,2 pilz:4 ziel
+Scharfe Schoten|st|start chilidornen:9 sprenger:4,S dornen:2,2,4 gang:5,I luecke:4 wache:J,12 ziel
+Tiefer Schacht|fe|start grubenkamin:7 kraehe:13 pilzkette:1,4!E grubenkamin:8 luecke:4 dornen:2 ziel
+Die Spinnenbrücke|ha|start spinnenbruecke:10,2 inseln:3,2,2!K spinnenbruecke:12,2,......^ ranke:5 dornen:2,2,4 ziel
+Der Hinterausgang|sn|start gangbluete:5 falter:3,2,2 bretter:3/1/3-3/2/2!K gangbluete:6 wache:S,9 ziel
+Käferbrücke|ht|start kaeferbruecke:4,7 kruemelkletten:2!H wache:I,9 kaeferbruecke:4,8,I dornen:2 ziel
+Kandierte Blüten|wt|start eisbluete:1 wache:S,9 eisbluete:2!H klettenwand:5 luecke:3 ziel
+Rankenaufzug|sa|start rankenblatt:3 wache:S,10!K rinne:9,^ luecke:4 rankenblatt:3 ziel`],
+['Wilde Pfade','schwer',`
+Bohnenakrobat|ft|start bohnengrube:7 inseln:4,2,2 kruemelkletten:2,3,5 dornen:2,3,3 wespen:12 ziel
+Käferkolonne|fe|start kaeferbruecke:5,6 dornen:2,2,3 posten:J,4,7!K kaeferbruecke:4,6,X klettenhang:4,2,4 ziel
+Über den Wildbach|st|start rinnenwand:4,6,I rinneninseln:4,2,2!K rinnenwand:5,6 dornenweg:02-12-02 torklette:a,6,1 ziel
+Geheimgang|ht|start gangbluete:6,N inseln:4,3,2!H torgang:a,I kruemelkraehe dornen:2,2,3 ziel
+Weberknecht|ha|start spinnenbruecke:14,3 saeulen:212,3,1,^!H spinnen:3,^^ kruemelinseln:4,3,1 grubenkamin:8 ziel
+Moorblüten|fm|start matschbluete:3 dornen:2,2,3!K matschinseln:3,3,2 wechselturm:6 luecke:4,N ziel
+Luftpost|wn|start rankenblatt:3 eisinseln:4,3,3!H pilzblatt:3 falter:4,2,2 rinnenwand:4,5 ziel
+Frostblumen|fr|start eisbluete:2,3,2,^ eis:12,^^ eisbluete:2,3,3!E posten:S,4,6 eisinseln:4,2,2 ziel
+Falterpilze|sn|start pilzfalter:2,4 dornen:3,1!E pilzfalter:3,4 bretter:3/1/1-4/2/2,^ kamin:8,2 ziel
+Heiße Sohlen|sa|start chilidornen:11 posten:I,4,7 kletterflug:3,5 saeulen:132,2,1 dornen:3,1 ziel`],
+['Mondgarten','schwer',`
+Der kalte Kamin|fr|start grubenkamin:9 eisinseln:4,3,2!K dornenkamin:9 eis:14,^^...^^,I dornen:2,2,3 ziel
+Sternschnuppen|sa|start raketengrube:9 kraehengrube:4,3,2 dornen:3,1 pilzfalter:2,4,V saeulen:1212,3,1 ziel
+Schlafende Blüten|fm|start bluetenrinne:2,3 dornenweg:02-22-02!K wechselweg:4,3 bretter:3/1/2-4/2/1-3/0/2 posten:I,4,6 ziel
+Eulenruf|ha|start kraehe:18,2 kruemelkraehe:12!H inseln:4,3,1 sprengerkette:2,4,.,N dornstufen:3 ziel
+Reifglanz|wn|start eis:16,^^...^^..^^ eisbluete:2,3,2!E eisdach:5 spinnenbruecke:12,2 eisinseln:4,3,2 ziel
+Traumfänger|sa|start spinnenbruecke:14,3,......^ rankenkette:0202,3,3,N!H saeulen:12121,3,1 spinnen:3,^^ dornen:2,3,3 ziel
+Mondleiter|sn|start klettenhang:4,2,5 dornenkamin:8 wechsel:4,2,2,,V!K dornen:3,2,6 luecke:4 ziel
+Glühwürmchenweg|fe|start gangbluete:5 maulwuerfe:4,3 bretter:4/0/1-4/1/1-4/2/1!H tunnel:11,I,...^,3 rinnenwand:5,6,I ziel
+Pusteflug bei Nacht|sn|start pustegrube:11 falter:4,3,1 saeulen:1313,3,1 dornen:3,2,5 klettenwand:7,I ziel
+Nachtschattengewächs|ha|start matschbluete:3,2 kletterflug:4,5,N!E dornen:3,2,5 torranke:a,I inseln:4,3,1 ziel`],
+['Wetterwechsel','schwer',`
+Gegenwind|ht|start gegenstrom:16,^^....^^,I saeulen:13131,2,1!K rinneninseln:4,3,2,>< rinnenwand:5,7 dornen:3,2,6 ziel
+Donnerbohne|st|start bohnengrube:8 dornen:3,1 kraehengrube:4,3,2 kletterflug:4,4,V inseln:4,3,1 ziel
+Regenbogenbrücke|fe|start wechselweg:4,3 matschbluete:2,3!H dornstufen:4 kruemelkletten:2,3,5 saeulen:2323,2,1 ziel
+Nebelbank|fr|start kruemelkraehe:14,...^....^..^.. eisdach:5,I!K inseln:4,4,1 grubenkamin:8,2 dornen:3,2,5 ziel
+Aprilschauer|fm|start sprengerkette:3,4 dornen:3,2,5!H rinne:16,^^...^^ bretter:4/1/1-4/2/1-4/1/1,^ sprengerbluete:3 ziel
+Sonnenbrand|sa|start chilidornen:13 kruemelinseln:5,3,1 posten:I,4,6 sprengerturm dornenweg:03-12-03 ziel
+Böen im Beet|ft|start pilzfalter:2,4 rinnenwand:5,6!K falter:4,3,1 dornen:3,2,5 wespen:14,2 torgrube:a,N ziel
+Schneetreiben|wn|start eis:18,^^^...^^...^^ eisinseln:4,3,2!E eisbluete:3,3,2 posten:J,4,7 dornen:3,1 ziel
+Blitzeis|wt|start eisinseln:4,4,2 eis:15,^^^....^^^!H torturm:a,I eisbluete:2,3,2,^ saeulen:1313,3,1 ziel
+Die Gewitterschnecke|ha|start kaeferbruecke:4,7 dornenweg:02-13-02!K bluetenrinne:2,3 lauf:5!H arena:16,2/2/2-9/2/3 inseln:4,2,1 ziel`],
+['Dornenreich','sehr schwer',`
+Stachelbeerwein|ha|start chilidornen:12 saeulen:12121,3,1 spinnenbruecke:14,3,......^...^ lauf:4 dornen:3,2,5 klettenhang:4,3,4 ziel
+Stich um Stich|sn|start bohnengrube:8 wespen:14,2 dornenweg:03-23-03 klettenhang:4,3,4,^ bretter:4/0/1-4/1/1-4/0/1,^ ziel
+Im Bann der Ranken|ht|start rankenkette:0213,3,3,N dornen:3,3,3!H torkruemel:a kletterflug:4,4 saeulen:131313,2,1 ziel
+Dornenkrone|fe|start dornenkamin:9 dornenweg:03-13-22-13!K kletterflug:4,5,N rinneninseln:4,3,2 lauf:4 saeulen:1312,3,1 ziel
+Kaktusblüte|wt|start gangbluete:6 eisinseln:4,4,2!E dornenweg:12-22-12 eisdach:6,I rinnenwand:5,6 ziel
+Rosenkavalier|sa|start dornstufen:5 posten:J,4,6!H kruemelkraehe:14,....^...^... saeulen:2323,3,1 grubenkamin:9 ziel
+Im Nadelwald|fr|start eis:15,^^^....^^^ dornenkamin:8!E eisbluete:3,3,2,^ saeulen:13131,3,1 pilzfalter:2,4 ziel
+Brennnesselbad|fm|start matschbluete:3,3 dornen:3,3,5!K sprengerkette:3,4,^ spinnen:4,^^ matsch:14,^..^...^..^ ziel
+Distelsturm|st|start dornen:3,4,3 rinnenwand:5,7,I!H bretter:3/1/1-4/2/1-4/1/1,^ sprengerbluete:3 posten:I,4,6 ziel
+Hecke im Wind|ft|start bluetenrinne:3,3 dornenweg:12-23-13-03!K inseln:4,4,1 kruemelkletten:2,3,5 falter:4,3,1 ziel`],
+['Zerbrechliche Welt','sehr schwer',`
+Eile mit Weile|st|start saatgrube:8 kruemel:12,..^..^ dornen:3,2,5 falter:4,3,1 klettenhang:4,3,5 ziel
+Krumme Käfer|sa|start kaeferbruecke:5,6 dornenweg:13-03-13-03!E kaeferbruecke:4,6,I rinneninseln:4,4,2 grubenkamin:9,2 ziel
+Spinnfäden|ha|start spinnenbruecke:18,4,......^...^ dornenweg:03-13-03!K torsprenger:a,I bretter:4/0/1-4/2/1-4/1/1 spinnen:3,^^ ziel
+Bröselkuchen|ht|start kruemel:12,..^...^ sprengerkette:3,4,^!K kruemelkletten:2,3,5 dornen:3,3,3 saeulen:13131,2,1,^,N ziel
+Der seidene Faden|sn|start rankenkette:02020,3,3,N spinnenbruecke:14,3,...^...^!H dornenweg:03-23-12-03 wechselweg:4,3 inseln:4,3,1 ziel
+Porzellangarten|ft|start topfdach:I kruemelkletten:2,3,5!H dornenweg:03-12-23-13 kruemelkraehe:14,...^...^....^. inseln:4,4,1 torkruemel:a ziel
+Federleicht|fe|start pustegrube:12 kruemelinseln:6,3,1 dornen:3,2,5 kraehengrube:4,4,2 saeulen:12121,3,1 ziel
+Das Kartenhaus|fm|start kruemelturm:8 inseln:4,4,1!H kruemelinseln:5,3,1,12321 dornen:3,4,3 rinnenwand:5,7 ziel
+Glasgarten|fr|start eisbluete:3,3,2 topfdach:S!E lauf:5 dornen:3,3,3 eisdach:5,I kletterflug:4,5 bretter:4/0/1-4/1/1-4/0/1,^ ziel
+Dünnes Eis|wn|start eisinseln:4,5,2 kruemelinseln:5,3,1!K eis:20,^^^....^^....^^^ kruemelkraehe:12 dornen:3,3,3 ziel`],
+['Gegen die Zeit','sehr schwer',`
+Überstunden|fm|start torklette:a,8,1 inseln:4,4,1 dornen:3,3,3 chilidornen:14 kletterflug:4,5,N bretter:3/0/1-4/2/1-4/1/1,^ ziel
+Die Winteruhr|wn|start eisdach:6,I falter:4,4,1!H dornen:3,1 eisbluete:3,3,2,^ kamin:10 saeulen:1313,3,1 ziel
+Eiszeit|wt|start eis:21,^^^....^^^....^^^ eisbluete:2,3,2!E dornen:3,2,5 sprengerkette:3,4,^ eisinseln:4,4,2 ziel
+Fünf vor zwölf|ha|start wechselturm:8 lauf:5 dornen:3,3,3!H falter:4,4,1 rinnenwand:5,6 lauf:5 saeulen:2323,2,1 ziel
+Tick und Tack|fe|start matschbluete:3 spinnen:4,^^!K dornenweg:12-23-13-03 wechselweg:4,3 klettenhang:4,3,5 dornstufen:4 ziel
+Stundenblume|sn|start wechsel:5,1,3 dornen:3,3,5!K gangbluete:5 saeulen:12121,3,1 posten:I,4,6 ziel
+Wettlauf mit der Krähe|st|start raketengrube:9 kraehengrube:4,4,2 dornen:3,3,3 kraehe:18,2 klettenhang:4,4,4,^ saeulen:2323,3,1 ziel
+Keine Atempause|sa|start dornen:3,4,3 kruemelkraehe:14,...^....^..^..!H pilzfalter:3,4 saeulen:13131,3,1 grubenkamin:10 bretter:4/0/1-4/1/1-4/2/1,^ ziel
+Rinnenwalzer|ft|start rinnenbluete:4,3 rinneninseln:4,4,2!K dornenweg:03-13-23-03 sprengerbluete:3 inseln:4,3,1 ziel
+Die Sanduhrschnecke|ht|start kruemelkletten:2,3,5 dornenweg:03-12-03!K posten:J,4,6 bluetenrinne:2,3 lauf:5!H arena:15,2/2/2-8/2/2 falter:4,2,1 ziel`],
+['Königsbeete','super schwer',`
+Der Hofnarr|ft|start pilzfalter:3,4 bohnengrube:8 dornen:3,4,3 kruemelinseln:6,3,1 saeulen:12121,3,1 klettenhang:4,4,4 ziel
+Die Palastwache|ht|start posten:I,4,6 dornen:3,4,3!K tunnel:16,I,..^.......^,3 kletterflug:4,5,N posten:J,4,6 saeulen:23232,3,1 ziel
+Rittersporn|sa|start posten:J,4,6 dornen:3,4,3!H rinnenwand:5,7,I saeulen:21212,3,1,^,N dornenweg:03-23-03 kaeferbruecke:5,6 ziel
+Thron aus Dornen|ha|start dornen:3,4,3 torgang:a,I!H dornstufen:5 spinnenbruecke:18,4,...^...^...^ saeulen:13131,3,1 dornenweg:12-23-12 ziel
+Die Frostkönigin|wn|start eis:15,^^^....^^^ dornen:3,3,3!K eisinseln:4,5,2 dornenkamin:9 eisbluete:3,3,2,^ bretter:4/1/1-4/2/1,^ ziel
+Kronjuwelen|fm|start raketengrube:10 dornen:3,4,3 grubenkamin:10 falter:4,4,1 rinneninseln:4,4,2 bretter:4/1/1-4/2/1-4/1/1,^ ziel
+Kaiserkrone|fe|start dornenkamin:10 lauf:5 dornenweg:03-13-22-13-03!K bretter:4/0/1-4/2/1-4/3/1-4/2/1,^ sprengerkette:4,4,^ kruemelkraehe:14,..^...^...^.. inseln:4,4,1 ziel
+Königskerze|st|start dornen:3,4,3 kletterflug:4,5,V!H saeulen:131313,3,1 rinneninseln:4,4,2 rinnenbluete:4,3 dornstufen:5 ziel
+Hermelinpelz|fr|start eisdach:6,I saeulen:12121,3,1!K dornen:3,4,3 gangbluete:6 eis:20,^^^....^^....^^^ inseln:4,4,1 ziel
+Samt und Stacheln|sn|start wechsel:5,1,3 lauf:4 dornen:3,2,5!H kruemelkletten:2,3,5 sprengerbluete:3 saeulen:12121,3,1 dornen:3,3,3 ziel`],
+['Krone des Gartens','super schwer',`
+Fünf Gewalten|ha|start chilidornen:14 kruemelkraehe:14,...^....^..^.. dornen:3,4,3 rinneninseln:4,5,2 dornenweg:03-13-23-03 klettenhang:4,3,5,^ saeulen:23232,3,1 ziel
+Ohne doppelten Boden|st|start inseln:4,5,1 kruemelinseln:6,3,1,012321!K dornen:3,3,5 pilzfalter:3,4 grubenkamin:10,2 saeulen:12321,3,1 dornen:3,3,3 ziel
+Bohnen bis zum Himmel|fe|start bohnengrube:9 dornen:3,4,3 kletterflug:4,5 falter:4,4,1 dornstufen:5 saeulen:131313,3,1 ziel
+Alles auf Grün|ft|start sprengerkette:4,4,^ dornstufen:5!H bretter:4/0/1-4/2/1-4/1/1-4/2/1,^ kletterflug:4,5,V rinnenbluete:4,3 saeulen:131313,2,1 dornen:3,2,5 ziel
+Der vorletzte Halm|ht|start kaeferbruecke:5,6 dornen:3,5,3!H kruemelkletten:2,3,5 saeulen:21212,3,1 bluetenrinne:2,3 dornstufen:5 dornenweg:03-13-03 ziel
+Mitternachtsblüte|wn|start gangbluete:6,N dornen:3,4,3!K eisbluete:3,3,2,^ falter:4,4,1 rinnenwand:5,7 lauf:4 dornen:3,3,3 inseln:4,4,1 ziel
+Das Nadelöhr|sn|start dornen:3,5,3 spinnenbruecke:18,4,......^...^!H bretter:4/0/1-4/1/1-4/0/1-4/1/1,^ dornenkamin:10 saeulen:12121,3,1,^,N dornenweg:03-13-23-03 ziel
+Sturm auf die Hecke|sa|start kraehengrube:4,4,2 dornen:3,4,3!H posten:J,4,6 rinnenwand:5,7,I bretter:4/0/1-4/2/1-4/3/1-4/2/1,^,N dornenweg:03-13-23-03 ziel
+Der lange Winter|wt|start eis:21,^^^....^^^....^^^ dornen:3,4,3!K eisbluete:3,3,2,^ saeulen:13131,3,1 rinnenwand:5,7 eisinseln:4,5,2 ziel
+Das dreihundertste Beet|fe|start dornen:3,3,3 rinnenwand:5,6!K kletterflug:4,5,N kruemelkraehe:12 lauf:5!H arena:15,2/2/2-8/2/2 spinnenbruecke:14,3 dornenweg:03-13-03 inseln:4,3,1 ziel`]];
+const lies=([titel,stufe,t])=>{const z=t.trim().split('\n'),fest=z[0]==='fest';if(fest)z.shift();return{titel,stufe,fest,level:z.map(q=>{const [name,s,plan]=q.split('|').map(x=>x.trim());if(!kurz[s]||!plan)throw Error(q);return{name,scene:kurz[s],plan}})}};
+module.exports=kapitel.map(lies);module.exports.lies=lies;

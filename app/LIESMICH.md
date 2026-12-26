@@ -15,7 +15,7 @@ Eine damit signierte App lässt sich nicht über eine App mit anderem Schlüssel
 ```bash
 bash bauen.sh
 eval "$(bash app/werkzeuge.sh /tmp/android | tail -1)"
-bash app/bauen.sh spiel 1.0 kraut-und-rueben.apk
+bash app/bauen.sh spiel "$(node -p "require('./spiel/neuigkeiten.js').version")" kraut-und-rueben.apk
 ```
 Prüfen:
 ```bash
@@ -30,3 +30,6 @@ bash app/tests/geraet.sh kraut-und-rueben.apk                                   
 
 ## Brücke zum Spiel (`web/app.js`)
 Ersetzt Kopieren, Teilen und Links mit `download`; Dateiauswahl läuft über `onShowFileChooser`. Die Zurück-Taste braucht `#title`, `#menu`, `#home`, `.veil` und Escape.
+
+## Versionsnummer
+Nummer und Change Notes stehen in `neuigkeiten.js` bei den Quellen des Spiels. Vor dem Bauen dort die neue Version eintragen; `bauen.sh` bricht ab, wenn das Titelbild eine andere Nummer zeigt.

@@ -203,7 +203,9 @@ function stepPeas(){
     const b=boss&&boss.st!=='dead'&&Math.abs(o.x-boss.x)<42&&o.y>boss.floor-80;
     if(f||s||b||o.t<=0||at(Math.floor(o.x/T),Math.floor(o.y/T)).solid){smash(Math.floor(o.x/T),Math.floor(o.y/T));o.gone=true;puff(o.x,o.y,'#9be35a',5);if(b)sfx('pop')}}
   peas=peas.filter(o=>!o.gone);slime=slime.filter(o=>!o.gone)}
-function die(){deaths++;lives--;note=null;sfx(lives>0?'hurt':'lose');hurt=.3;puff(p.x+W/2,Math.min(p.y,LH-2*T),'#f7577a',14);calmBoss();calmExtras();peas=[];spawn(p.safe.x,p.safe.y);p.inv=1.3;hud();if(lives<=0)lose()}
+// Nach einem verlorenen Leben wachsen eingesammelte Power-ups nach. Herzen nicht, sonst gäbe es unendlich viele Leben.
+function regrow(){for(const o of gifts)if(o.hit&&!o.t.lives){o.hit=0;puff(o.x,o.y,'#8fdc7a',8)}}
+function die(){deaths++;lives--;note=null;sfx(lives>0?'hurt':'lose');hurt=.3;puff(p.x+W/2,Math.min(p.y,LH-2*T),'#f7577a',14);calmBoss();calmExtras();peas=[];regrow();spawn(p.safe.x,p.safe.y);p.inv=1.3;hud();if(lives<=0)lose()}
 // Neustart am linken Rand des festen Bodens, auf dem die Figur zuletzt stand
 const steady=t=>t.solid&&!t.bounce&&!t.door&&!t.frail&&!t.jet;
 function safeSpot(col,row){
@@ -1245,7 +1247,7 @@ function preview({rows,scene:name}){
   rows.forEach((row,r)=>[...row].forEach((ch,i)=>{const m=mini[ch];if(m){g.fillStyle=ch==='#'?look.ground.grass[1]:look.day&&m[5]||m[0];g.fillRect(i*8+m[1],r*8+m[2],m[3],m[4])}}));
   o.style.background=`linear-gradient(${look.tones.slice(0,3)})`;return o}
 const secs=t=>`${t.toFixed(1).replace('.',',')} s`;
-// Die Auswahl zeigt immer nur ein Kapitel, so bleiben auch zweihundert Level übersichtlich und schnell
+// Die Auswahl zeigt immer nur ein Kapitel, so bleiben auch dreihundert Level übersichtlich und schnell
 let chapter=0;
 const span=k=>({...chapters[k],to:chapters[k+1]?.from??levels.length}),chapterOf=i=>Math.max(0,chapters.findLastIndex(q=>q.from<=i));
 function openChapter(k,first){chapter=k;refreshMenu();if(first){$('menu').scrollTop=0;$('beds').children[k].focus({preventScroll:true})}else $('beds').children[k].focus()}
@@ -1593,7 +1595,7 @@ function resize(dw,dh){ // rechts und oben kommen Felder dazu oder fallen weg
 function sheetInfo(){$('wide').textContent=`${COLS} Felder breit`;$('high').textContent=`${ROWS} Felder hoch`}
 function openSheet(){
   $('name').value=ed.name;$('scene').value=ed.scene;sheetInfo();$('sheet').hidden=false}
-const veils=['sheet','text','saver','drop'],closed=()=>veils.every(k=>$(k).hidden);
+const veils=['sheet','text','saver','drop','credits','notes'],closed=()=>veils.every(k=>$(k).hidden);
 function closeSheets(){for(const k of veils)$(k).hidden=true;document.activeElement?.blur()}
 // Exportieren und Importieren, eine Tafel für beides. `sharing` sind die Level, die gerade exportiert werden, null beim Importieren.
 let sharing=null,form='code',downloads=null,dropping=null;
@@ -1765,6 +1767,7 @@ function listen(){
   $('back').addEventListener('click',openMenu);
   $('home').addEventListener('click',openTitle);$('t-play').addEventListener('click',titlePlay);$('t-list').addEventListener('click',openMenu);
   $('t-edit').addEventListener('click',()=>openEditor(lastEdited()));$('t-snd').addEventListener('click',()=>setSound(!sound));$('t-mus').addEventListener('click',()=>setMusic(!music));
+  for(const k of ['credits','notes']){$('t-'+k).addEventListener('click',()=>{$(k).hidden=false;$(k).firstElementChild.scrollTop=0;$(k+'x').focus({preventScroll:true})});$(k+'x').addEventListener('click',closeSheets)}
   $('bedprev').addEventListener('click',()=>openChapter(chapter-1,true));$('bednext').addEventListener('click',()=>openChapter(chapter+1,true));
   $('resume').addEventListener('click',()=>paused?resume():play(upNext()));
   $('wipe').addEventListener('click',wipe);

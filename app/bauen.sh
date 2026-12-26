@@ -23,6 +23,7 @@ s,n=re.subn(r'<link rel="artifact-thumbnail"[^>]*>\n?','',s)
 for u in re.findall(r'(?:src|href|srcset)="(https?:[^"]+)"',s):raise SystemExit('Lädt noch aus dem Netz: '+u)
 open(p,'w',encoding='utf-8').write(s)
 P
+grep -q ">v$name</p>" "$b/assets/web/index.html" || { echo "Titelbild zeigt nicht Version $name, erst neuigkeiten.js anpassen"; exit 1; }
 cp -r "$hier/res" "$b/res"; mkdir -p "$b/res/mipmap-xxxhdpi"
 python3 "$hier/symbol.py" "$spiel/titel.jpg" "$b/res/mipmap-xxxhdpi/icon_bild.png"
 export JAVA_TOOL_OPTIONS= _JAVA_OPTIONS=

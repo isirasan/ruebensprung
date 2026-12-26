@@ -15,3 +15,8 @@ spiel/plan*.json
 spiel/lauf.txt
 spiel/*.png
 spiel/alle.txt
+spiel/teile.*
+spiel/var.*
+spiel/entwurf*.json
+spiel/entwurf-lauf.txt
+spiel/entwurf-tore*

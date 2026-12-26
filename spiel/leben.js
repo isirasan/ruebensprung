@@ -20,11 +20,15 @@ const r=await g.evaluate(()=>{const o={},go=(l,x,y)=>{G.play(l);G.mode='test';if
  for(const [n,l,ch] of [['schnecke',0,'S'],['igel',7,'I'],['maulwurf',8,'M'],['falter',9,'N']]){go(l);const f=G.foes.find(f=>f.ch===ch);if(ch==='M')while(f.up<28)G.step();G.p.x=f.x-90;G.p.y=f.y+6;G.p.vy=0;G.p.face=1;G.item='E';G.uses=1;G.useItem();for(let i=0;i<60&&!f.dead;i++)G.step();o[n]=!!f.dead}
  // Riesenschnecke: Erbsen prallen ab
  go(10);const B=G.boss;G.p.x=B.home-120;G.p.y=B.floor-34;G.p.face=1;B.st='crawl';G.item='E';G.uses=1;G.useItem();st(40);o.boss=[B.hp,G.peas.length];
+ // Nach einem verlorenen Leben wachsen Power-ups nach, Herzen nicht. Das Kohlblatt fängt den Treffer ab, dabei wächst nichts nach
+ go(1);{const hit=ch=>G.gifts.find(q=>q.ch===ch);G.gifts.forEach(q=>q.hit=1);G.lives=3;G.item='U';G.uses=1;pit();o.nach=[!hit('U').hit,!hit('K').hit,!!hit('H')?.hit,G.item,G.uses]}
+ go(1);G.gifts.forEach(q=>q.hit=1);G.shield=true;G.struck();o.nachBlatt=G.gifts.every(q=>q.hit);
  // Schweben über die Wand am Ende der Arena ist nicht möglich
  go(10);G.p.x=61*40;G.p.y=60;G.key.right=1;for(let i=0;i<8;i++){G.item='U';G.uses=3;G.useItem();st(30)}G.key.right=0;o.wand=G.p.x<62*40;
  return o});
 console.log(JSON.stringify(r));
 ok('Leben',r.herz===4&&r.grube+''==='2,true'&&r.zwei===1);
+ok('Nachwachsen',r.nach+''==='true,true,true,U,1'&&r.nachBlatt);
 ok('Kohlblatt',r.blatt&&r.schutz+''==='3,false,true'&&r.danach+''==='2');
 ok('Pusteblume',r.beutel+''==='U,3'&&r.leer+''===',0'&&r.rettung+''==='3,true'&&r.wand);
 ok('Erbsen',r.schnecke&&r.igel&&r.maulwurf&&r.falter&&r.boss+''==='3,0');

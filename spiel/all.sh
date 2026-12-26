@@ -11,9 +11,11 @@ node neues.js
 node ui2.js
 # Neuerungen vom 2026-12-26: jede Mechanik einzeln
 node neues2.js
-# Level 12 bis 200, einzelne Bausteine mit teile.js und teile2.js: Bausteine zusammensetzen, jeden Level prüfen (Ergebnisse in cache/, nur Geändertes läuft neu), ordnen, bauen, im Browser nachspielen
+# Level ab 12, einzelne Bausteine mit teile.js und teile2.js: Bausteine zusammensetzen, jeden Level prüfen (Ergebnisse in cache/, nur Geändertes läuft neu), ordnen, bauen, im Browser nachspielen
 node levelbau.js
 bash lauf.sh roh.json lauf.txt
 node levelbau.js fertig && node build.js >/dev/null && node hundert.js
 # Titelbild, Kartenbilder und Tafeln in acht Formaten
 node titel.js
+# Gegenproben: der Löser muss schlechte Level ablehnen. Neue Kapitel entwerfen: kapitel.js, Beispiel in entwurf-beispiel.txt
+node falle.js
