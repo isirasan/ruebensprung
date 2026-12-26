@@ -11,4 +11,4 @@ javac -nowarn --release 11 -cp "$ANDROID_JAR:$b/lib/*" -d "$b/mon" $(find "$b/at
 printf '%s\n' "android_merged_manifest=$hier/../AndroidManifest.xml" "android_merged_assets=$b/inhalt/assets" "android_resource_apk=$apk" "android_custom_package=garten.krautundrueben" > "$b/tc/com/android/tools/test_config.properties"
 cp="$b/app:$b/mon:$b/tc:$b/lib/*:$ANDROID_JAR"
 javac -nowarn --release 11 -encoding UTF-8 -cp "$cp" -d "$b/app" $(find "$hier/../src" "$hier/geraet/t" -name '*.java')
-java -Dfile.encoding=UTF-8 -cp "$cp" org.junit.runner.JUnitCore garten.krautundrueben.SpielTest
+java -Dfile.encoding=UTF-8 -Drobolectric.dependency.repo.id=google-spiegel -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2 -cp "$cp" org.junit.runner.JUnitCore garten.krautundrueben.SpielTest
