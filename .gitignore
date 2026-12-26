@@ -1,0 +1,17 @@
+# Signaturschlüssel der App: niemals veröffentlichen
+schluessel/
+*.keystore
+*.jks
+passwort*
+
+# Gebautes und Testergebnisse
+*.apk
+node_modules/
+spiel/index.html
+spiel/test.html
+spiel/thumb.*
+spiel/cache/
+spiel/plan*.json
+spiel/lauf.txt
+spiel/*.png
+spiel/alle.txt
