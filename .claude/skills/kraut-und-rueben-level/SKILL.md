@@ -14,7 +14,7 @@ Antworten und Levelnamen auf Deutsch. Namen kurz und bildhaft, passend zum Gemü
 Alle Werkzeuge liegen in `spiel/`. In einer Kopie rechnen, damit Zwischenergebnisse nicht zwischen den Quellen landen (aus dem Hauptordner des Repositorys):
 
 ```bash
-R=$PWD; W=$(mktemp -d); cp -r spiel/. $W/ && cd $W
+R=$PWD; W=$(mktemp -d); cp -r spiel app $W/ && cd $W/spiel
 node build.js > /dev/null   # test.html enthält die Spielphysik für den Löser
 ```
 

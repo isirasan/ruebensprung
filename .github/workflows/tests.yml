@@ -62,12 +62,17 @@ jobs:
           node-version: 22
       - run: npm install -g "playwright@$PLAYWRIGHT"
       # Jedes Ergebnis trägt eine Prüfsumme aus Spielphysik, Löser und Level: Geändertes wird immer neu gelöst
-      - uses: actions/cache@v6
+      - uses: actions/cache/restore@v6
         with:
           path: spiel/cache
-          key: level-${{ hashFiles('spiel/rest.txt', 'spiel/pruef.js', 'spiel/roh.json', 'spiel/levelplan.js', 'spiel/bausteine.js') }}
+          key: level-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: level-
       - run: bash spiel/all.sh level
+      - uses: actions/cache/save@v6
+        if: always() # auch nach einem Fehler, damit der nächste Lauf nicht von vorn beginnt
+        with:
+          path: spiel/cache
+          key: level-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Eingecheckte Level passen zum Levelplan
         run: git diff --exit-code --stat -- spiel/roh.json spiel/level-neu.json
 

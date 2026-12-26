@@ -2,7 +2,7 @@
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});
-const mk=async()=>{const x=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());return x};
+const mk=async()=>{const x=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));return x};
 const url='file://'+process.cwd()+'/test.html',ctx=await mk(),g=await ctx.newPage(),errs=[];g.on('pageerror',e=>errs.push(e.message));
 await g.goto(url);await g.waitForTimeout(300);
 const shot=async(n,l,col,row,steps)=>{await g.evaluate(([l,col,row,steps])=>{G.play(l);G.p.x=col*40+7;G.p.y=row*40+6;for(let i=0;i<steps;i++){G.step()}},[l,col,row,steps]);await g.waitForTimeout(60);await g.screenshot({path:n})};

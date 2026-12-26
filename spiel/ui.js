@@ -3,7 +3,7 @@ let pw;for(const m of['playwright','playwright-core'])try{pw=require(root+'/'+m)
 const fs=require('fs');const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}).catch(()=>pw.chromium.launch());
  const ctx=await b.newContext({viewport:{width:393,height:780},hasTouch:true,isMobile:true,deviceScaleFactor:2});
- await ctx.route('**/fonts.g*/**',r=>r.abort());
+ await ctx.route('**/fonts.g*/**',require('./schrift.js'));
  const g=await ctx.newPage(),errs=[];g.on('pageerror',e=>errs.push(e.message));
  await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);
  await g.screenshot({path:'m1.png'});

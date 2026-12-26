@@ -1,7 +1,7 @@
 // Bilder der neuen Blöcke im Handyformat und Prüfung von Eis, Pilz, Schalter, Tor
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});
-const ctx=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await ctx.route('**/fonts.g*/**',r=>r.abort());
+const ctx=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await ctx.route('**/fonts.g*/**',require('./schrift.js'));
 const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1},errs=[];
 const g=await ctx.newPage();g.on('pageerror',e=>errs.push(e.message));
 await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);
