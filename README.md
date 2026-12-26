@@ -59,8 +59,10 @@ Gebraucht werden [Node.js](https://nodejs.org) und für die Browser-Tests [Playw
 
 ```bash
 bash bauen.sh                             # baut spiel/ und legt das Ergebnis in docs/ ab
-cd spiel && bash all.sh                   # alle Tests, beim ersten Mal gut 10 Minuten
+bash spiel/all.sh                         # alle Tests, beim ersten Mal rund 25 Minuten
 ```
+
+Wie Änderungen ins Spiel kommen, steht in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
 

@@ -1,6 +1,6 @@
 // Titelbildschirm, Levelauswahl und Tafeln in sechs Bildschirmformaten, dazu die Bedienung. Bilder t-*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}),errs=[];
 const open=async(w,h,touch)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:touch?2:1,hasTouch:touch,isMobile:touch});await x.route('**/fonts.g*/**',r=>r.abort());const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html#titel');await g.waitForTimeout(1300);return g};
 const inside=g=>g.evaluate(()=>{const l=[...document.querySelectorAll('#title button,#logo,#maker,#version')].map(e=>e.getBoundingClientRect());return l.every(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight)&&l.every((r,i)=>l.every((q,j)=>i>=j||r.right<=q.left+1||q.right<=r.left+1||r.bottom<=q.top+1||q.bottom<=r.top+1))});

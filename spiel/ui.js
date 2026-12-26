@@ -1,6 +1,6 @@
 const {execSync}=require('child_process');const root=execSync('npm root -g').toString().trim();
 let pw;for(const m of['playwright','playwright-core'])try{pw=require(root+'/'+m);break}catch{}
-const fs=require('fs');const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const fs=require('fs');const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}).catch(()=>pw.chromium.launch());
  const ctx=await b.newContext({viewport:{width:393,height:780},hasTouch:true,isMobile:true,deviceScaleFactor:2});
  await ctx.route('**/fonts.g*/**',r=>r.abort());

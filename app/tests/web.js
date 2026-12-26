@@ -1,7 +1,7 @@
 const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');const fs=require('fs');
 const dir=process.argv[2]+'/assets/web/',bild=require('os').tmpdir()+'/app-',O='https://appassets.androidplatform.net/';
 const ty={html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg',woff2:'font/woff2'};
-const ok=(n,v)=>console.log(v?'ok  ':'FEHLER',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});
 const ctx=await b.newContext({viewport:{width:412,height:880},deviceScaleFactor:2,hasTouch:true,isMobile:true,storageState:undefined});
 const out=[],errs=[],miss=[];
@@ -33,4 +33,4 @@ await back();await back();
 await p.evaluate(()=>localStorage.setItem('ruebensprung-spielstand',JSON.stringify({round:0,best:{'Erste Sprünge':{time:20,drops:5}}})));
 await p.reload();await p.waitForTimeout(500);await p.click('#t-list');
 ok('Spielstand und eigener Level nach Neustart',(await p.textContent('#menu')).includes('Ägypten ß')&&(await p.textContent('#list')).includes('20,0 s'));
-console.log('außerhalb:',out,'fehlt:',miss,'Fehler:',errs);await b.close()})();
+ok('nichts aus dem Netz geladen '+out,!out.length);ok('keine Datei fehlt '+miss,!miss.length);ok('keine Skriptfehler '+errs,!errs.length);await b.close()})();

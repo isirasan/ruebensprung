@@ -57,4 +57,4 @@ ok('alle Zeichen stehen im Editor',Object.keys(G.T).every(ch=>ch==='.'||Object.v
   const r=play(seq);if(!r)continue;if(r.done){win=seq;break}
   const k=[r.x/40|0,r.y/40|0,+r.floor].join(),o=cells.get(k);if(!o||o.seq.length>seq.length)cells.set(k,{seq,x:r.x,n:o?o.n:0})}
  ok(`Beispiel-Level lösbar: ${win?win.length/10+' s':'weiteste Spalte '+(Math.max(...[...cells.values()].map(c=>c.x))/40).toFixed(1)}, ${tries} Versuche`,win);if(win)fs.writeFileSync('plandemo.json',JSON.stringify(win))}
-console.log(bad?bad+' FEHLER':'alles gut');
+console.log(bad?bad+' FEHLER':'alles gut');if(bad)process.exitCode=1;

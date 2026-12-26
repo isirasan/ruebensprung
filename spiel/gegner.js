@@ -1,6 +1,6 @@
 // Bilder der Gegner im Handyformat, Prüfung von Ton und Spielstand (mit nachgebauter Datenbank)
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n)};
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});
 const mk=async()=>{const x=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());return x};
 const url='file://'+process.cwd()+'/test.html',ctx=await mk(),g=await ctx.newPage(),errs=[];g.on('pageerror',e=>errs.push(e.message));

@@ -1,0 +1,119 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PLAYWRIGHT: "1.63.0"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" # Chrome ist auf dem Rechner von GitHub schon da
+
+jobs:
+  bauen:
+    name: Bauen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Kein Signaturschlüssel und keine APK im Repository
+        run: |
+          if git ls-files | grep -Ei 'keystore|\.jks$|passwort|schluessel/|\.apk$'; then
+            echo '::error::Diese Dateien gehören nicht ins Repository'; exit 1
+          fi
+      - run: bash bauen.sh
+      - name: docs/ passt zu den Quellen
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git status --short docs
+            echo '::error::docs/ ist veraltet. Bitte "bash bauen.sh" ausführen und das Ergebnis einchecken'; exit 1
+          fi
+
+  spiel:
+    name: Spiel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install -g "playwright@$PLAYWRIGHT"
+      - run: bash spiel/all.sh spiel
+
+  level:
+    name: Level
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install -g "playwright@$PLAYWRIGHT"
+      # Jedes Ergebnis trägt eine Prüfsumme aus Spielphysik, Löser und Level: Geändertes wird immer neu gelöst
+      - uses: actions/cache@v6
+        with:
+          path: spiel/cache
+          key: level-${{ hashFiles('spiel/rest.txt', 'spiel/pruef.js', 'spiel/roh.json', 'spiel/levelplan.js', 'spiel/bausteine.js') }}
+          restore-keys: level-
+      - run: bash spiel/all.sh level
+      - name: Eingecheckte Level passen zum Levelplan
+        run: git diff --exit-code --stat -- spiel/roh.json spiel/level-neu.json
+
+  app:
+    name: Android-App
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install -g "playwright@$PLAYWRIGHT"
+      - name: Werkzeuge holen
+        run: sudo bash app/werkzeuge.sh /tmp/android | tail -1 | sed 's/^export //' >> "$GITHUB_ENV"
+      - name: Mit Wegwerf-Schlüssel bauen
+        run: |
+          s=$RUNNER_TEMP/testschluessel; mkdir "$s"; openssl rand -hex 20 > "$s/passwort.txt"
+          keytool -genkeypair -keystore "$s/kraut-und-rueben.keystore" -storepass:file "$s/passwort.txt" \
+            -alias spiel -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
+          bash bauen.sh
+          SCHLUESSEL=$s bash app/bauen.sh spiel "$(node -p "require('./spiel/neuigkeiten.js').version")" "$RUNNER_TEMP/test.apk"
+      - name: Spiel in der App-Hülle
+        run: mkdir "$RUNNER_TEMP/inhalt" && unzip -q "$RUNNER_TEMP/test.apk" -d "$RUNNER_TEMP/inhalt" && node app/tests/web.js "$RUNNER_TEMP/inhalt"
+      - name: Hülle unter fünf Android-Versionen
+        run: bash app/tests/geraet.sh "$RUNNER_TEMP/test.apk"
+
+  version:
+    name: Version markieren
+    if: github.event_name == 'push'
+    needs: [bauen, spiel, level, app]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag und Release anlegen, wenn die Version neu ist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./spiel/neuigkeiten.js').version")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null; then echo "v$v gibt es schon"; exit 0; fi
+          node -e "const {version,notizen}=require('./spiel/neuigkeiten.js');console.log((notizen[version]||[]).map(z=>'- '+z).join('\n'))" > "$RUNNER_TEMP/notizen.md"
+          gh release create "v$v" --target "$GITHUB_SHA" --title "Version $v" --notes-file "$RUNNER_TEMP/notizen.md"

@@ -32,5 +32,8 @@ G.levels.forEach((L,li)=>{if(li!=process.argv[2])return;
   const plan=[];for(let i=first;i>0;i=q[i].par)plan.unshift(q[i].a);plans[li]=plan;
   console.log(li+1,L.name,L.rows[0].length+'x'+L.rows.length,'Zustände',q.length,first<0?'ZIEL UNERREICHBAR':'Ziel in '+plan.length/10+' s','Tropfen',coin.size+'/'+G.coins.length,'Power-ups',gift.size+'/'+G.gifts.length,
    'fehlend',JSON.stringify(G.coins.map((c,i)=>coin.has(i)?0:[c.x/40|0,c.y/40|0]).filter(x=>x)),'Sackgassen',Object.keys(stand).filter(k=>!stand[k]).join(' ')||'keine',warn.join('; '));
+  // Mit Sperre (zweites Argument) darf das Ziel nicht erreichbar sein, sonst muss alles erreichbar sein
+  const gut=shut?first<0:first>=0&&coin.size===G.coins.length&&gift.size===G.gifts.length&&!Object.keys(stand).some(k=>!stand[k]);
+  if(!gut){console.log('FAIL',L.name,shut?'ohne '+shut+' lösbar':'nicht vollständig lösbar');process.exitCode=1}
 });
 if(!process.argv[3])fs.writeFileSync('plan'+process.argv[2]+'.json',JSON.stringify(plans[process.argv[2]]));

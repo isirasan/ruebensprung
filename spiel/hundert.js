@@ -1,7 +1,7 @@
 // Alle Level ab 12 im echten Browser: jeder wird mit dem gefundenen Weg bis ins Ziel gespielt (Pläne aus pruef.js mit PLAN=1), dazu die Auswahl mit allen Kapiteln. Bilder h*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright'),fs=require('fs');
 const neu=JSON.parse(fs.readFileSync('level-neu.json')),ALLE=neu.level.length+11;
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}),errs=[];
 const open=async(w,h)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);return g};
 const g=await open(393,780),E=(f,a)=>g.evaluate(f,a),shot=n=>g.screenshot({path:n}),vis=s=>g.isVisible(s),txt=s=>g.textContent(s);
