@@ -101,6 +101,10 @@ jobs:
           SCHLUESSEL=$s bash app/bauen.sh spiel "$(node -p "require('./spiel/neuigkeiten.js').version")" "$RUNNER_TEMP/test.apk"
       - name: Spiel in der App-Hülle
         run: mkdir "$RUNNER_TEMP/inhalt" && unzip -q "$RUNNER_TEMP/test.apk" -d "$RUNNER_TEMP/inhalt" && node app/tests/web.js "$RUNNER_TEMP/inhalt"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ hashFiles('app/tests/geraet/pom.xml') }}
       - name: Hülle unter fünf Android-Versionen
         run: bash app/tests/geraet.sh "$RUNNER_TEMP/test.apk"
 
