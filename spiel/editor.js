@@ -1,8 +1,8 @@
 // Leveleditor: malen, zoomen, rückgängig, testen, speichern, teilen, Abgleich zweier Geräte. Bilder e*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}),errs=[];
-const x=await b.newContext({viewport:{width:393,height:700},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());
+const x=await b.newContext({viewport:{width:393,height:700},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));
 const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));const url='file://'+process.cwd()+'/test.html';await g.goto(url);await g.waitForTimeout(300);
 const vis=s=>g.locator(s).isVisible(),cdp=await x.newCDPSession(g),shot=n=>g.screenshot({path:n}),E=f=>g.evaluate(f);
 const touch=(type,...pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});

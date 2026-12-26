@@ -14,7 +14,7 @@ Antworten und Levelnamen auf Deutsch. Namen kurz und bildhaft, passend zum Gemü
 Alle Werkzeuge liegen in `spiel/`. In einer Kopie rechnen, damit Zwischenergebnisse nicht zwischen den Quellen landen (aus dem Hauptordner des Repositorys):
 
 ```bash
-R=$PWD; W=$(mktemp -d); cp -r spiel/. $W/ && cd $W
+R=$PWD; W=$(mktemp -d); cp -r spiel app $W/ && cd $W/spiel
 node build.js > /dev/null   # test.html enthält die Spielphysik für den Löser
 ```
 
@@ -123,5 +123,6 @@ Die Nummern in `roh.json` und `lauf.txt` sind Plan-Nummern. Welche Nummer das Sp
 
 1. In `neuigkeiten.js` Version und Change Notes ergänzen, neu bauen, mit `node titel.js` prüfen.
 2. Geänderte Quellen (`levelplan.js`, `level-neu.json`, `roh.json`, `neuigkeiten.js`, neue Bausteine) nach `$R/spiel/` kopieren, vorher prüfen, ob dort inzwischen etwas geändert wurde. Dann im Hauptordner `bash bauen.sh`, das erneuert `docs/`.
-3. Das Spiel unter derselben Adresse aktualisieren, sonst gehen Bestzeiten verloren. Android-App nach `app/LIESMICH.md` bauen, wenn die Person sie will.
-4. Der Person kurz berichten: wie viele Level, welche Techniken neu sind, wie die Schwierigkeit steigt, dass alle Level geprüft sind. Ehrlich dazusagen: Die Schwierigkeit ist gemessen, nicht von Menschen erspielt. Bitten, zwei bestimmte Level auszuprobieren.
+3. Branch und Pull Request nach `CONTRIBUTING.md`, bei neuen Leveln auch die Zahlen im README anpassen.
+4. Das Spiel unter derselben Adresse aktualisieren, sonst gehen Bestzeiten verloren. Android-App nach `app/LIESMICH.md` bauen, wenn die Person sie will.
+5. Der Person kurz berichten: wie viele Level, welche Techniken neu sind, wie die Schwierigkeit steigt, dass alle Level geprüft sind. Ehrlich dazusagen: Die Schwierigkeit ist gemessen, nicht von Menschen erspielt. Bitten, zwei bestimmte Level auszuprobieren.

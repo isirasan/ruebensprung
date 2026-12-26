@@ -1,9 +1,9 @@
 // Alle Level ab 12 im echten Browser: jeder wird mit dem gefundenen Weg bis ins Ziel gespielt (Pläne aus pruef.js mit PLAN=1), dazu die Auswahl mit allen Kapiteln. Bilder h*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright'),fs=require('fs');
 const neu=JSON.parse(fs.readFileSync('level-neu.json')),ALLE=neu.level.length+11;
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}),errs=[];
-const open=async(w,h)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);return g};
+const open=async(w,h)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);return g};
 const g=await open(393,780),E=(f,a)=>g.evaluate(f,a),shot=n=>g.screenshot({path:n}),vis=s=>g.isVisible(s),txt=s=>g.textContent(s);
 ok(ALLE+' Level, alle Namen verschieden, alle gültig',await E(n=>G.levels.length===n&&new Set(G.levels.map(l=>l.name)).size===n&&G.levels.every(l=>!G.checkLevel(l.rows).length&&G.scenes[l.scene]),ALLE));
 await E(()=>localStorage.setItem('ruebensprung-spielstand',JSON.stringify({round:0,best:Object.fromEntries(G.levels.slice(0,11).map((l,i)=>[l.name,{time:10+i,drops:3}]))})));await g.reload();await g.waitForTimeout(400);

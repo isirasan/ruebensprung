@@ -1,7 +1,7 @@
 // Finale: Spieler-Programm gegen die Riesenschnecke (echte Physik, Eingaben alle 0,1 s), Regeln des Kampfs, Musik, Bilder f*.png
 const fs=require('fs'),pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n)};
-(async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});const x=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
+(async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});const x=await b.newContext({viewport:{width:393,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));
 const g=await x.newPage(),errs=[];g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);
 await g.evaluate(()=>{
  // slip: Anteil falscher Eingaben, lag: Reaktionszeit in 0,1 s

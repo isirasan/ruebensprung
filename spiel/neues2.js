@@ -38,4 +38,4 @@ go(E,E,E,E,E,S,'##...................',E);G.item='s';G.uses=4;keys(0,1);run(.45)
 ok('alle Zeichen stehen im Editor',Object.keys(G.T).every(ch=>ch==='.'||Object.values(G.kits).flat().some(k=>k[0]===ch)));
 ok('Text und zurück',(()=>{const rows=[E,E,E,E,E,'.O..<>unih.V.J.L.s.O.',S,B];return G.fromText(G.asText({name:'q',scene:'sommertag',rows})).level.rows.join()===rows.join()})());
 ok('Text mit Rinne am Rand',(()=>{const rows=[E,E,E,E,E,E,S,'>>>>>>>>>>>##<<<<<<<<'];return G.fromText(G.asText({name:'q',scene:'sommertag',rows})).level?.rows.join()===rows.join()})());
-console.log(bad?bad+' FEHLER':'alles gut');
+console.log(bad?bad+' FEHLER':'alles gut');if(bad)process.exitCode=1;

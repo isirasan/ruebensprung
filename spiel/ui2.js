@@ -1,8 +1,8 @@
 // Bilder und Bedienung des erweiterten Editors: Gruppen, Hintergrundwahl, Beispiel. Bilder n*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'}),errs=[];
-const x=await b.newContext({viewport:{width:393,height:700},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());
+const x=await b.newContext({viewport:{width:393,height:700},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));
 const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);
 const E=(f,a)=>g.evaluate(f,a),shot=n=>g.screenshot({path:n}),tab=t=>g.locator('#tabs button',{hasText:t}).tap(),fits=()=>E(()=>[...document.querySelectorAll('#edit button')].filter(b=>b.offsetParent&&!b.closest('#looks')).every(b=>{const r=b.getBoundingClientRect();return r.width>=43.9&&r.height>=43.9&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5}));
 // ein Level der vorigen Version samt Bestzeit muss erhalten bleiben

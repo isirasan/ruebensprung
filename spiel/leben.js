@@ -1,8 +1,8 @@
 // Leben, Power-ups und Nutzen-Knopf: Regeln, Touch-Bedienung und Bilder l*.png
 const pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
 (async()=>{const b=await pw.chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome'});
-const mk=async(w,h)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',r=>r.abort());const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);return[g,x]};
+const mk=async(w,h)=>{const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});await x.route('**/fonts.g*/**',require('./schrift.js'));const g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));await g.goto('file://'+process.cwd()+'/test.html');await g.waitForTimeout(300);return[g,x]};
 const errs=[],[g,ctx]=await mk(393,780),vis=s=>g.locator(s).isVisible();
 const r=await g.evaluate(()=>{const o={},go=(l,x,y)=>{G.play(l);G.mode='test';if(x!=null){G.p.x=x*40+7;G.p.y=y*40+6}},st=n=>{for(let i=0;i<n;i++)G.step()},grab=(l,ch)=>{go(l);const q=G.gifts.find(q=>q.ch===ch);G.p.x=q.x-13;G.p.y=q.y-17;G.step();return q};
  grab(1,'H');o.herz=G.lives;grab(1,'K');o.blatt=G.shield;
